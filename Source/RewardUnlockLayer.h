@@ -30,7 +30,6 @@ namespace ax
 { 
 	class Node;
 	class Scene;
-	class Object;
 	class Label;
 	class Vec2;
 	namespace network 

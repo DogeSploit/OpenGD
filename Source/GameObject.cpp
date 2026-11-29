@@ -400,8 +400,9 @@ void GameObject::update()
 	ax::Color3B groupColor;
 	GroupProperties::GroupState state = GroupProperties::GroupState::NOT_CHANGING;
 
-	for (int i : _groups | std::views::reverse)
+	for (auto group = _groups.rbegin(); group != _groups.rend(); ++group)
 	{
+		const int i = *group;
 		opacityMultiplier *= bgl->_groups[i]._alpha;
 		if (bgl->_groups[i].groupState != GroupProperties::GroupState::NOT_CHANGING)
 		{
@@ -410,8 +411,14 @@ void GameObject::update()
 		}
 	}
 
-	if(!_mainColor) _mainColor = bgl->_colorChannels.contains(_mainColorChannel) ? &bgl->_colorChannels[_mainColorChannel] : nullptr;
-	if(!_secColor) _secColor = bgl->_colorChannels.contains(_secColorChannel) ? &bgl->_colorChannels[_secColorChannel] : nullptr;
+	if (!_mainColor)
+		_mainColor = bgl->_colorChannels.find(_mainColorChannel) != bgl->_colorChannels.end()
+						 ? &bgl->_colorChannels[_mainColorChannel]
+						 : nullptr;
+	if (!_secColor)
+		_secColor = bgl->_colorChannels.find(_secColorChannel) != bgl->_colorChannels.end()
+						? &bgl->_colorChannels[_secColorChannel]
+						: nullptr;
 
 	switch (_childSpritesChannel[0])
 	{
@@ -504,7 +511,7 @@ GameObject* GameObject::createFromString(std::string_view data)
 	// GameToolbox::log("loading: {}", data);
 	int objectID = GameToolbox::stoi(properties[1]);
 
-	if (!GameObject::_pBlocks.contains(objectID))
+	if (GameObject::_pBlocks.find(objectID) == GameObject::_pBlocks.end())
 		objectID = 1;
 
 	std::string_view frame = GameObject::_pBlocks.at(objectID);
@@ -588,7 +595,7 @@ GameObject* GameObject::createFromString(std::string_view data)
 			break;
 		case 21:
 			obj->_mainColorChannel = GameToolbox::stoi(properties[i + 1]);
-			if (!bgl->_colorChannels.contains(obj->_mainColorChannel))
+			if (bgl->_colorChannels.find(obj->_mainColorChannel) == bgl->_colorChannels.end())
 			{
 				bgl->_colorChannels.insert({obj->_mainColorChannel, SpriteColor(Color3B::WHITE, 255, 0)});
 				bgl->_originalColors.insert({obj->_mainColorChannel, SpriteColor(Color3B::WHITE, 255, 0)});
@@ -596,7 +603,7 @@ GameObject* GameObject::createFromString(std::string_view data)
 			break;
 		case 22:
 			obj->_secColorChannel = GameToolbox::stoi(properties[i + 1]);
-			if (!bgl->_colorChannels.contains(obj->_secColorChannel))
+			if (bgl->_colorChannels.find(obj->_secColorChannel) == bgl->_colorChannels.end())
 			{
 				bgl->_colorChannels.insert({obj->_secColorChannel, SpriteColor(Color3B::WHITE, 255, 0)});
 				bgl->_originalColors.insert({obj->_secColorChannel, SpriteColor(Color3B::WHITE, 255, 0)});
@@ -750,9 +757,9 @@ GameObject* GameObject::createFromString(std::string_view data)
 	{
 		Hitbox hb = {0, 0, 0, 0};
 
-		if (GameObject::_pHitboxes.contains(objectID))
+		if (GameObject::_pHitboxes.find(objectID) != GameObject::_pHitboxes.end())
 			hb = GameObject::_pHitboxes.at(objectID);
-		if (GameObject::_pHitboxRadius.contains(objectID))
+		if (GameObject::_pHitboxRadius.find(objectID) != GameObject::_pHitboxRadius.end())
 			obj->_radius = GameObject::_pHitboxRadius.at(objectID);
 
 		ax::Mat4 tr;

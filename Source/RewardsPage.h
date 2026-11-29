@@ -28,7 +28,6 @@ namespace ax
 { 
 	class Node;
 	class Scene;
-	class Object;
 	class Label;
 	class Sprite;
 	namespace network 

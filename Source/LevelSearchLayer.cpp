@@ -36,6 +36,7 @@
 #include "GameToolbox/nodes.h"
 #include "GameToolbox/conv.h"
 #include <fmt/format.h>
+#include <algorithm>
 
 
 USING_NS_AX;
@@ -371,7 +372,7 @@ void LevelSearchLayer::toggleTime(ax::Object* btn)
 	bool selected = std::find(_selectedTimes.begin(), _selectedTimes.end(), tag) != _selectedTimes.end();
 	if (selected)
 	{
-		std::erase(_selectedTimes, tag);
+		_selectedTimes.erase(std::remove(_selectedTimes.begin(), _selectedTimes.end(), tag), _selectedTimes.end());
 		label->setColor(UNSELECTED_COLOR);
 	}
 	else
@@ -433,7 +434,8 @@ void LevelSearchLayer::toggleDifficulty(ax::Object* ref)
 			_extraDemonsBtn->setVisible(false);
 		}
 
-		std::erase(_selectedDifficulties, tag);
+		_selectedDifficulties.erase(
+			std::remove(_selectedDifficulties.begin(), _selectedDifficulties.end(), tag), _selectedDifficulties.end());
 		btn->setColor(UNSELECTED_COLOR);
 	}
 	else

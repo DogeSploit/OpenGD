@@ -52,8 +52,8 @@ void EffectManager::prepareMoveActions(float dt, bool idk)
 	{
 		if (commandObject->_actionID == 0)
 		{
-			CCMoveNode* moveNode;
-			if (!this->_activeMoveActions.contains(commandObject->_groupID))
+			CCMoveNode* moveNode = nullptr;
+			if (this->_activeMoveActions.find(commandObject->_groupID) == this->_activeMoveActions.end())
 			{
 				moveNode = CCMoveNode::create();
 				moveNode->retain();

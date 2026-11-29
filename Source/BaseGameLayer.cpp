@@ -205,11 +205,15 @@ void BaseGameLayer::initBatchNodes()
 
 bool BaseGameLayer::isObjectBlending(GameObject* obj)
 {
-	return _colorChannels.contains(obj->_mainColorChannel) && _colorChannels[obj->_mainColorChannel]._blending &&
-			   _colorChannels.contains(obj->_secColorChannel) && _colorChannels[obj->_secColorChannel]._blending ||
-		   !_colorChannels.contains(obj->_mainColorChannel) && _colorChannels.contains(obj->_secColorChannel) &&
+	return _colorChannels.find(obj->_mainColorChannel) != _colorChannels.end() &&
+			   _colorChannels[obj->_mainColorChannel]._blending &&
+		   _colorChannels.find(obj->_secColorChannel) != _colorChannels.end() &&
 			   _colorChannels[obj->_secColorChannel]._blending ||
-		   !_colorChannels.contains(obj->_secColorChannel) && _colorChannels.contains(obj->_mainColorChannel) &&
+		   _colorChannels.find(obj->_mainColorChannel) == _colorChannels.end() &&
+			   _colorChannels.find(obj->_secColorChannel) != _colorChannels.end() &&
+			   _colorChannels[obj->_secColorChannel]._blending ||
+		   _colorChannels.find(obj->_secColorChannel) == _colorChannels.end() &&
+			   _colorChannels.find(obj->_mainColorChannel) != _colorChannels.end() &&
 			   _colorChannels[obj->_mainColorChannel]._blending;
 }
 
@@ -410,7 +414,7 @@ void BaseGameLayer::setupLevel(std::string_view uncompressedLevelString)
 	_originalColors = std::unordered_map<int, SpriteColor, my_string_hash>(_colorChannels);
 }
 
-void BaseGameLayer::fillColorChannel(std::span<std::string_view> colorString, int id)
+void BaseGameLayer::fillColorChannel(const std::vector<std::string_view>& colorString, int id)
 {
 	for (size_t j = 0; j < colorString.size() - 1; j += 2)
 	{
@@ -452,7 +456,7 @@ void BaseGameLayer::processMoveActions(float dt)
 	{
 		GroupProperties* currentGroup;
 		float x, y;
-		if (!this->_groups.contains(dictObject.first))
+		if (this->_groups.find(dictObject.first) == this->_groups.end())
 		{
 			GroupProperties gp;
 			this->_groups.insert({dictObject.first, gp});

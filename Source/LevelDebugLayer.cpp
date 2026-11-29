@@ -126,7 +126,7 @@ bool LevelDebugLayer::init(GJGameLevel* level)
 	_BG->setPosition(winSize.x / 2, winSize.y / 4);
 	addChild(_BG, -100);
 
-	if (_colorChannels.contains(1000))
+	if (_colorChannels.find(1000) != _colorChannels.end())
 		_BG->setColor(_colorChannels.at(1000)._color);
 
 	offset = this->_levelSettings.songOffset;
@@ -224,7 +224,7 @@ void LevelDebugLayer::onDrawImgui()
 
 	ImGui::InputInt("Color Channel", &channelID);
 
-	if (_colorChannels.contains(channelID))
+	if (_colorChannels.find(channelID) != _colorChannels.end())
 	{
 		auto channel = _colorChannels[channelID];
 		int color[3] = {channel._color.r, channel._color.g, channel._color.b};
@@ -238,7 +238,7 @@ void LevelDebugLayer::onDrawImgui()
 
 	ImGui::InputInt("Group", &groupID);
 
-	if (_colorChannels.contains(groupID))
+	if (_colorChannels.find(groupID) != _colorChannels.end())
 	{
 		auto group = _groups[groupID];
 		ImGui::InputFloat("Alpha", &group._alpha);
@@ -340,7 +340,7 @@ void LevelDebugLayer::update(float delta)
 	const float stepDelta60 = delta60 / (float)subStepCount;
 	const double stepDelta = delta / (float)subStepCount;
 
-	if (this->_colorChannels.contains(1000))
+	if (this->_colorChannels.find(1000) != this->_colorChannels.end())
 	{
 		this->_BG->setColor(this->_colorChannels.at(1000)._color);
 	}

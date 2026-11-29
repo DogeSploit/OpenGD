@@ -386,7 +386,7 @@ void LevelEditorLayer::update(float delta) {
 	float val = m_pBar->getPercentage();
 	m_pPercentage->setString(ax::StringUtils::format("%.02f%%", val > 100 ? 100 : val < 0 ? 0 : val));
 
-	if (this->_colorChannels.contains(1000))
+	if (this->_colorChannels.find(1000) != this->_colorChannels.end())
 	{
 		this->m_pBG->setColor(this->_colorChannels.at(1000)._color);
 	}
@@ -678,7 +678,7 @@ void LevelEditorLayer::addObject(GameObject* obj) {
 GameObject *LevelEditorLayer::findObject(float x, float y) {
 	std::string key = fmt::format("{}x{}", x, y);
 
-	if (_objectPositionCache.contains(key)) {
+	if (_objectPositionCache.find(key) != _objectPositionCache.end()) {
 		return _objectPositionCache[key];
 	}
 

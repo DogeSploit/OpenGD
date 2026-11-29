@@ -18,6 +18,7 @@
 
 #pragma once
 #include "2d/Layer.h"
+#include "Object.h"
 
 class SimpleProgressBar;
 

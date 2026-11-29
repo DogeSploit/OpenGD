@@ -312,7 +312,7 @@ void PlayLayer::loadLevel(std::string_view levelStr)
 	
 	t_colorChannels.join();
 
-	if (!_colorChannels.contains(1004)) {
+	if (_colorChannels.find(1004) == _colorChannels.end()) {
 		_colorChannels[1004] = {ax::Color3B::WHITE, 255, false};
 	}
 	
@@ -348,7 +348,7 @@ void PlayLayer::loadLevel(std::string_view levelStr)
 				{
 					int id = GameToolbox::stoi(d[i + 1]);
 
-					if (!GameObject::_pBlocks.contains(id))
+					if (GameObject::_pBlocks.find(id) == GameObject::_pBlocks.end())
 						continue;
 
 					std::string_view frame = GameObject::_pBlocks.at(id);
@@ -375,9 +375,9 @@ void PlayLayer::loadLevel(std::string_view levelStr)
 
 					obj->customSetup();
 
-					if (GameObject::_pHitboxes.contains(id))
+					if (GameObject::_pHitboxes.find(id) != GameObject::_pHitboxes.end())
 						hb = GameObject::_pHitboxes.at(id);
-					if (GameObject::_pHitboxRadius.contains(id))
+					if (GameObject::_pHitboxRadius.find(id) != GameObject::_pHitboxRadius.end())
 						obj->_radius = GameObject::_pHitboxRadius.at(id);
 
 					obj->_uniqueID = _pObjects.size();
@@ -601,7 +601,7 @@ bool PlayLayer::init(GJGameLevel* level)
 	this->m_pBG->setPosition(winSize.x / 2, winSize.y / 4);
 	this->addChild(this->m_pBG, -100);
 
-	if (this->_colorChannels.contains(1000))
+	if (this->_colorChannels.find(1000) != this->_colorChannels.end())
 		this->m_pBG->setColor(this->_colorChannels.at(1000)._color);
 	this->_bottomGround->update(0);
 
@@ -630,13 +630,13 @@ bool PlayLayer::init(GJGameLevel* level)
 			int section = sectionForPos(object->getPositionX());
 			_sectionObjects[section - 1 < 0 ? 0 : section - 1].push_back(object);
 
-			if (_colorChannels.contains(object->_mainColorChannel) &&
+			if (_colorChannels.find(object->_mainColorChannel) != _colorChannels.end() &&
 				_colorChannels[object->_mainColorChannel]._blending)
 			{
 				object->setBlendFunc(GameToolbox::getBlending());
 			}
 
-			if (_colorChannels.contains(object->_secColorChannel) &&
+			if (_colorChannels.find(object->_secColorChannel) != _colorChannels.end() &&
 				_colorChannels[object->_secColorChannel]._blending)
 			{
 				for (auto s : object->_childSprites)
@@ -734,8 +734,10 @@ void PlayLayer::update(float dt)
 
 	auto winSize = Director::getInstance()->getWinSize();
 
-	if (this->_colorChannels.contains(1005)) this->_colorChannels.at(1005)._color = this->_player1->getMainColor();
-	if (this->_colorChannels.contains(1006)) this->_colorChannels.at(1006)._color = this->_player1->getSecondaryColor();
+	if (this->_colorChannels.find(1005) != this->_colorChannels.end())
+		this->_colorChannels.at(1005)._color = this->_player1->getMainColor();
+	if (this->_colorChannels.find(1006) != this->_colorChannels.end())
+		this->_colorChannels.at(1006)._color = this->_player1->getSecondaryColor();
 
 	_colorChannels[1007]._color = getLightBG();
 
@@ -1713,7 +1715,7 @@ void PlayLayer::resetLevel()
 	_prevSection = -1;
 	_nextSection = -1;
 
-	if (this->_colorChannels.contains(1000))
+	if (this->_colorChannels.find(1000) != this->_colorChannels.end())
 		this->m_pBG->setColor(this->_colorChannels.at(1000)._color);
 	else {
 		this->m_pBG->setColor(ax::Color3B::GRAY);

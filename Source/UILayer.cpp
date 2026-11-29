@@ -24,7 +24,7 @@
 #include "base/CCDirector.h"
 
 #if (AX_TARGET_PLATFORM == AX_PLATFORM_WINRT)
-#include <winrt/Windows.Gaming.Input.h>
+#include <windows.gaming.input.h>
 #else
 #include "base/CCController.h"
 #include "base/CCEventListenerController.h"
@@ -104,12 +104,12 @@ void UILayer::onTouchEnded(ax::Touch* touch, ax::Event* event)
 #if (AX_TARGET_PLATFORM == AX_PLATFORM_WINRT)
 void UILayer::update(float)
 {
-	using namespace winrt::Windows::Gaming::Input;
+	using namespace Windows::Gaming::Input;
 
 	bool pressed = false;
-	for (const auto& gamepad : Gamepad::Gamepads())
+	for (Gamepad^ gamepad : Gamepad::Gamepads)
 	{
-		const auto buttons = gamepad.GetCurrentReading().Buttons;
+		const auto buttons = gamepad->GetCurrentReading().Buttons;
 		if ((buttons & GamepadButtons::A) == GamepadButtons::A ||
 			(buttons & GamepadButtons::DPadUp) == GamepadButtons::DPadUp)
 		{

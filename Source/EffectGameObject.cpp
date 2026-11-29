@@ -105,7 +105,7 @@ void EffectGameObject::triggerActivated(float)
 	else if (id == 30)
 		_targetColorId = 1001;
 
-	if (!_bgl->_colorChannels.contains(_targetColorId))
+	if (_bgl->_colorChannels.find(_targetColorId) == _bgl->_colorChannels.end())
 	{
 		_bgl->_colorChannels.insert({_targetColorId, SpriteColor(Color3B::WHITE, 255, 0)});
 		_bgl->_originalColors.insert({_targetColorId, SpriteColor(Color3B::WHITE, 255, 0)});
@@ -122,7 +122,7 @@ void EffectGameObject::triggerActivated(float)
 		{
 			int cycles = 0;
 
-			if (!_bgl->_colorChannels.contains(_copiedColorId))
+			if (_bgl->_colorChannels.find(_copiedColorId) == _bgl->_colorChannels.end())
 			{
 				_bgl->_colorChannels.insert({_copiedColorId, SpriteColor(Color3B::WHITE, 255, 0)});
 				_bgl->_originalColors.insert({_copiedColorId, SpriteColor(Color3B::WHITE, 255, 0)});
@@ -186,7 +186,7 @@ void EffectGameObject::triggerActivated(float)
 		break;
 	case 1006: {
 
-		if (!_bgl->_colorChannels.contains(_targetGroupId))
+		if (_bgl->_colorChannels.find(_targetGroupId) == _bgl->_colorChannels.end())
 		{
 			_bgl->_colorChannels.insert({_targetGroupId, SpriteColor(Color3B::WHITE, 255, 0)});
 			_bgl->_originalColors.insert({_targetGroupId, SpriteColor(Color3B::WHITE, 255, 0)});
@@ -201,7 +201,7 @@ void EffectGameObject::triggerActivated(float)
 				target = original;
 			else
 			{
-				if (!_bgl->_colorChannels.contains(_copiedColorId))
+				if (_bgl->_colorChannels.find(_copiedColorId) == _bgl->_colorChannels.end())
 				{
 					_bgl->_colorChannels.insert({_copiedColorId, SpriteColor(Color3B::WHITE, 255, 0)});
 					_bgl->_originalColors.insert({_copiedColorId, SpriteColor(Color3B::WHITE, 255, 0)});
@@ -233,7 +233,7 @@ void EffectGameObject::triggerActivated(float)
 		}
 		else
 		{
-			if (!_bgl->_groups.contains(_targetGroupId))
+			if (_bgl->_groups.find(_targetGroupId) == _bgl->_groups.end())
 			{
 				GroupProperties gp;
 				_bgl->_groups.insert({_targetGroupId, gp});

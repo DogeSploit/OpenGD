@@ -28,7 +28,6 @@ class TextInputNode;
 
 namespace ax 
 { 
-	class Object; 
 	class Node;
 	class Menu;
 	class Scene;

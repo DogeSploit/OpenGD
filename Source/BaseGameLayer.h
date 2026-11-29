@@ -20,8 +20,8 @@
 
 #include <vector>
 #include <string>
+#include <string_view>
 #include <unordered_map>
-#include <span>
 
 #include "PlayerObject.h"
 #include "SpriteColor.h"
@@ -113,7 +113,7 @@ protected:
 	virtual void setupLevel(std::string_view uncompressedLevelString);
     virtual void addObject(GameObject* obj);
     virtual void loadLevelData(std::string_view data);
-	virtual void fillColorChannel(std::span<std::string_view> colorString, int id);
+	virtual void fillColorChannel(const std::vector<std::string_view>& colorString, int id);
 public:
     AX_SYNTHESIZE(GJGameLevel*, _level, Level);
 

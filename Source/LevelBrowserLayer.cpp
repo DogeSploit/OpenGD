@@ -94,7 +94,7 @@ bool LevelBrowserLayer::init(GJSearchObject* search)
 		_loading->setVisible(true);
 		listView->removeAllItems();
 
-		if (_cachedLevels.contains(_searchObj->_page))
+		if (_cachedLevels.find(_searchObj->_page) != _cachedLevels.end())
 		{
 			fillList();
 			return;
@@ -120,7 +120,7 @@ bool LevelBrowserLayer::init(GJSearchObject* search)
 		_loading->setVisible(true);
 		listView->removeAllItems();
 
-		if (_cachedLevels.contains(_searchObj->_page))
+		if (_cachedLevels.find(_searchObj->_page) != _cachedLevels.end())
 		{
 			fillList();
 			return;
