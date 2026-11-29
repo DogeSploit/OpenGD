@@ -38,7 +38,7 @@
 #include "2d/Transition.h"
 #include "2d/Menu.h"
 #include "base/Director.h"
-#include "ios/Application-ios.h"
+#include "Application.h"
 #include "2d/Label.h"
 #include "EventDispatcher.h"
 #include "EventListenerKeyboard.h"
