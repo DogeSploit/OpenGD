@@ -243,7 +243,7 @@ if(APPLE)
     # For code-signing, set the DEVELOPMENT_TEAM:
     #set_xcode_property(${APP_NAME} DEVELOPMENT_TEAM "GRLXXXX2K9")
 elseif(WINDOWS)
-    if(NOT _AX_USE_PREBUILT)
+    if(NOT _AX_USE_PREBUILT AND NOT WINRT)
         ax_sync_target_dlls(${APP_NAME})
     endif()
 endif()
