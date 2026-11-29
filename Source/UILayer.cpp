@@ -107,11 +107,13 @@ void UILayer::update(float)
 	using namespace Windows::Gaming::Input;
 
 	bool pressed = false;
-	for (Gamepad^ gamepad : Gamepad::Gamepads)
+	auto gamepads = Gamepad::Gamepads;
+	for (unsigned int i = 0; i < gamepads->Size; ++i)
 	{
-		const auto buttons = gamepad->GetCurrentReading().Buttons;
-		if ((buttons & GamepadButtons::A) == GamepadButtons::A ||
-			(buttons & GamepadButtons::DPadUp) == GamepadButtons::DPadUp)
+		auto gamepad = gamepads->GetAt(i);
+		const auto buttons = static_cast<unsigned int>(gamepad->GetCurrentReading().Buttons);
+		if ((buttons & static_cast<unsigned int>(GamepadButtons::A)) != 0 ||
+			(buttons & static_cast<unsigned int>(GamepadButtons::DPadUp)) != 0)
 		{
 			pressed = true;
 			break;
