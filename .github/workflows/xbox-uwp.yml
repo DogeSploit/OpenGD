@@ -41,6 +41,14 @@ jobs:
             throw "Unexpected ntcvt.hpp contents; refusing to apply the MSVC compatibility fix."
           }
           Set-Content $ntcvtPath -Value $ntcvt.Replace($oldSignature, $newSignature) -NoNewline
+          $coreCmakePath = Join-Path $axmolRoot "core/CMakeLists.txt"
+          $coreCmake = Get-Content $coreCmakePath -Raw
+          $publicZw = 'target_compile_options(${_AX_CORE_LIB} PUBLIC /ZW)'
+          $privateZw = 'target_compile_options(${_AX_CORE_LIB} PRIVATE /ZW)'
+          if (-not $coreCmake.Contains($publicZw)) {
+            throw "Unexpected Axmol core CMake contents; refusing to change /ZW visibility."
+          }
+          Set-Content $coreCmakePath -Value $coreCmake.Replace($publicZw, $privateZw) -NoNewline
           "AX_ROOT=$axmolRoot" >> $env:GITHUB_ENV
 
       - name: Configure UWP x64
