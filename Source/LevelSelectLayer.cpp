@@ -200,18 +200,17 @@ bool LevelSelectLayer::init(int page)
 
 	listener->onKeyPressed = [this](EventKeyboard::KeyCode code, Event const*)
 	{
-		using enum ax::EventKeyboard::KeyCode;
-		if (code == KEY_ESCAPE)
+		if (code == ax::EventKeyboard::KeyCode::KEY_ESCAPE)
 		{
 			auto scene = MenuLayer::scene();
 			Director::getInstance()->replaceScene(TransitionFade::create(0.5f, scene));
 			// GameToolbox::popSceneWithTransition(0.5f);
 		}
-		else if (code == KEY_LEFT_ARROW) {
+		else if (code == ax::EventKeyboard::KeyCode::KEY_LEFT_ARROW) {
 			_bsl->changePageLeft();
-		} else if (code == KEY_RIGHT_ARROW) {
+		} else if (code == ax::EventKeyboard::KeyCode::KEY_RIGHT_ARROW) {
 			_bsl->changePageRight();
-		} else if (code == KEY_SPACE)
+		} else if (code == ax::EventKeyboard::KeyCode::KEY_SPACE)
 		{
 			if (auto currentLevelPage = dynamic_cast<LevelPage*>(_bsl->_layers.at(_bsl->_currentPage)))
 			{
