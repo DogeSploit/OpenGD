@@ -38,12 +38,6 @@ jobs:
           git clone --filter=blob:none --no-checkout https://github.com/axmolengine/axmol.git $axmolRoot
           git -C $axmolRoot checkout 97271d681a928c5447b01d108883010ee30ddca8
           & (Join-Path $axmolRoot "setup.ps1")
-          $glslccRoot = Join-Path $axmolRoot "tools/external/glslcc"
-          $glslccExe = Join-Path $glslccRoot "glslcc.exe"
-          if (-not (Test-Path $glslccExe)) {
-            throw "Axmol setup did not install glslcc: $glslccExe"
-          }
-          "GLSLCC_FIND_PROG_ROOT=$glslccRoot" >> $env:GITHUB_ENV
           "AX_ROOT=$axmolRoot" >> $env:GITHUB_ENV
 
       - name: Configure UWP x64
@@ -54,7 +48,6 @@ jobs:
             "-DCMAKE_SYSTEM_VERSION=10.0" `
             "-DWINRT=ON" `
             "-DLIBTYPE=STATIC" `
-            "-DGLSLCC_FIND_PROG_ROOT=$env:GLSLCC_FIND_PROG_ROOT" `
             "-D_AX_ROOT_PATH=$env:AX_ROOT"
 
       - name: Build UWP package
