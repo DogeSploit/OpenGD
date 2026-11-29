@@ -18,7 +18,7 @@
 
 #pragma once
 
-#include "2d/Layer.h"
+#include "2d/CCLayer.h"
 
 namespace ax 
 { 
@@ -36,4 +36,13 @@ public:
 
 	bool onTouchBegan(ax::Touch* touch, ax::Event* event);
 	void onTouchEnded(ax::Touch* touch, ax::Event* event);
+
+#if (AX_TARGET_PLATFORM == AX_PLATFORM_WINRT)
+    void update(float delta) override;
+#endif
+
+private:
+	void setControllerButtonPressed(bool pressed);
+
+	bool _controllerButtonHeld = false;
 };

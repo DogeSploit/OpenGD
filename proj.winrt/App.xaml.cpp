@@ -22,9 +22,9 @@
  THE SOFTWARE.
  ****************************************************************************/
 
-#include "App.h"
+#include "App.xaml.h"
 
-#include "OpenGLESPage.h"
+#include "OpenGLESPage.xaml.h"
 
 using namespace winrt;
 using namespace Windows::ApplicationModel;

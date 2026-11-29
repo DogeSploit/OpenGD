@@ -48,6 +48,10 @@ OpenGD is an open-source implementation of the popular game Geometry Dash. Our m
 
 We are currently rewriting the gameplay from the ground up, **levels are not playable at the moment**.
 
+### Xbox controller / WinRT port
+
+The WinRT app scaffold is present and gameplay accepts the Xbox controller A button or D-pad Up as a press-and-hold jump input. The Xbox/UWP build and deployment are not yet validated. Building still requires the Axmol engine and a Windows toolchain; OpenGD also needs its game resources to run.
+
 ### Built With
 
 OpenGD is powered by [axmol](https://github.com/axmolengine/axmol), which is maintained a fork of cocos2dx 4.0 that adds many new features and improvements over the original cocos2dx. The original Geometry Dash is also made with cocos2dx, but with a much older version from 2014.

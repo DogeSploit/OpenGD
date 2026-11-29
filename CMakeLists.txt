@@ -85,6 +85,8 @@ else()
     endif()
 endif()
 
+set(_AX_ROOT_PATH "${_AX_ROOT}")
+
 set(CMAKE_MODULE_PATH ${_AX_ROOT}/cmake/Modules/)
 
 include(AXBuildSet)
