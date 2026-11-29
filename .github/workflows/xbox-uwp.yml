@@ -24,7 +24,7 @@ jobs:
       - name: Verify Windows SDK metadata
         shell: pwsh
         run: |
-          $windowsSdk = Join-Path $env:ProgramFiles '(x86)\Windows Kits\10'
+          $windowsSdk = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10'
           $windowsMetadata = Join-Path $windowsSdk 'UnionMetadata\10.0.19041.0\Windows.winmd'
           if (-not (Test-Path $windowsMetadata)) {
             throw "Required Windows SDK metadata was not found: $windowsMetadata"
