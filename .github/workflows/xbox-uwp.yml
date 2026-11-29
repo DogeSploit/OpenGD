@@ -27,6 +27,20 @@ jobs:
           $axmolRoot = Join-Path $env:RUNNER_TEMP "axmol"
           git clone --filter=blob:none --no-checkout https://github.com/axmolengine/axmol.git $axmolRoot
           git -C $axmolRoot checkout 4380d4b4d5981db03c00c82ff5805f9abba48992
+          $ntcvtPath = Join-Path $axmolRoot "thirdparty/ntcvt/ntcvt.hpp"
+          $ntcvt = Get-Content $ntcvtPath -Raw
+          $oldSignature = 'typename _Alty_traits::const_pointer, _Elem&, const _Elem&>>>'
+          $newSignature = @'
+          typename _Alty_traits::const_pointer
+          #   if _MSC_VER < 1938
+                                       , _Elem&, const _Elem&
+          #   endif
+                                   >>>
+          '@
+          if (-not $ntcvt.Contains($oldSignature)) {
+            throw "Unexpected ntcvt.hpp contents; refusing to apply the MSVC compatibility fix."
+          }
+          Set-Content $ntcvtPath -Value $ntcvt.Replace($oldSignature, $newSignature) -NoNewline
           "AX_ROOT=$axmolRoot" >> $env:GITHUB_ENV
 
       - name: Configure UWP x64
