@@ -29,6 +29,9 @@ set(APP_NAME OpenGD)
 
 project(${APP_NAME})
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 if (NOT AX_PREBUILT_DIR)
 
 SET(AX_ENABLE_EXT_IMGUI ON)
@@ -270,5 +273,3 @@ if (_AX_USE_PREBUILT) # support windows and linux
     include(AXLinkHelpers)
     ax_link_cxx_prebuilt(${APP_NAME} ${_AX_ROOT} ${AX_PREBUILT_DIR})
 endif()
-
-ax_setup_app_props(${APP_NAME})
