@@ -243,7 +243,18 @@ endif()
 
 target_include_directories(${APP_NAME} PRIVATE ${GAME_INC_DIRS})
 if(WINRT)
-    target_include_directories(${APP_NAME}Game PRIVATE ${GAME_INC_DIRS})
+    set(WINRT_AXMOL_INCLUDE_DIRS
+        "${_AX_ROOT}/core"
+        "${_AX_ROOT}/core/platform"
+        "${_AX_ROOT}/thirdparty"
+        "${_AX_ROOT}/extensions"
+    )
+    target_include_directories(${APP_NAME} PRIVATE ${WINRT_AXMOL_INCLUDE_DIRS})
+    target_include_directories(${APP_NAME}Game PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/Source/compat"
+        ${GAME_INC_DIRS}
+        ${WINRT_AXMOL_INCLUDE_DIRS}
+    )
 endif()
 
 
