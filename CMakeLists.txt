@@ -222,7 +222,7 @@ else()
 endif()
 
 if (NOT _AX_USE_PREBUILT)
-    target_link_libraries(${APP_NAME} PUBLIC ${_AX_CORE_LIB})
+    target_link_libraries(${APP_NAME} ${_AX_CORE_LIB})
 endif()
 
 # The optional thirdparties(not dependent by engine)
