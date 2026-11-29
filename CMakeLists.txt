@@ -209,7 +209,7 @@ if(WINRT)
     list(REMOVE_ITEM APP_SOURCES ${WINRT_GAME_HEADER} ${WINRT_GAME_SOURCE})
     add_library(${APP_NAME}Game OBJECT ${WINRT_GAME_HEADER} ${WINRT_GAME_SOURCE})
     add_executable(${APP_NAME} ${APP_SOURCES})
-    target_link_libraries(${APP_NAME} PRIVATE ${APP_NAME}Game)
+    target_link_libraries(${APP_NAME} ${APP_NAME}Game)
     set_target_properties(${APP_NAME}Game PROPERTIES
         CXX_STANDARD 20
         CXX_STANDARD_REQUIRED ON
