@@ -36,7 +36,7 @@ jobs:
         run: |
           $axmolRoot = Join-Path $env:RUNNER_TEMP "axmol"
           git clone --filter=blob:none --no-checkout https://github.com/axmolengine/axmol.git $axmolRoot
-          git -C $axmolRoot checkout 4380d4b4d5981db03c00c82ff5805f9abba48992
+          git -C $axmolRoot checkout a6d7f40d767944132ccb29b3df0a3331bc03d72d
           $ntcvtPath = Join-Path $axmolRoot "thirdparty/ntcvt/ntcvt.hpp"
           $ntcvt = Get-Content $ntcvtPath -Raw
           $oldSignature = 'typename _Alty_traits::const_pointer, _Elem&, const _Elem&>>>'
@@ -65,14 +65,6 @@ jobs:
             throw "Unexpected OpenAL loader contents; refusing to apply the WinRT loader fix."
           }
           Set-Content $openAlLoaderPath -Value $openAlLoader.Replace($oldLoadLibrary, $newLoadLibrary.Trim()) -NoNewline
-          $coreCmakePath = Join-Path $axmolRoot "core/CMakeLists.txt"
-          $coreCmake = Get-Content $coreCmakePath -Raw
-          $publicZw = 'target_compile_options(${_AX_CORE_LIB} PUBLIC /ZW)'
-          $privateZw = 'target_compile_options(${_AX_CORE_LIB} PRIVATE /ZW)'
-          if (-not $coreCmake.Contains($publicZw)) {
-            throw "Unexpected Axmol core CMake contents; refusing to change /ZW visibility."
-          }
-          Set-Content $coreCmakePath -Value $coreCmake.Replace($publicZw, $privateZw) -NoNewline
           "AX_ROOT=$axmolRoot" >> $env:GITHUB_ENV
 
       - name: Configure UWP x64

@@ -208,10 +208,9 @@ set(APP_SOURCES
 if(WINRT)
     add_executable(${APP_NAME} ${APP_SOURCES})
     set_target_properties(${APP_NAME} PROPERTIES
-        CXX_STANDARD 17
+        CXX_STANDARD 20
         CXX_STANDARD_REQUIRED ON
     )
-    target_compile_options(${APP_NAME} PRIVATE /ZW)
 elseif(NOT ANDROID)
     add_executable(${APP_NAME} ${APP_SOURCES})
 else()
