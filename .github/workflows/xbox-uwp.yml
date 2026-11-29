@@ -36,7 +36,7 @@ jobs:
         run: |
           $axmolRoot = Join-Path $env:RUNNER_TEMP "axmol"
           git clone --filter=blob:none --no-checkout https://github.com/axmolengine/axmol.git $axmolRoot
-          git -C $axmolRoot checkout a6d7f40d767944132ccb29b3df0a3331bc03d72d
+          git -C $axmolRoot checkout 97271d681a928c5447b01d108883010ee30ddca8
           & (Join-Path $axmolRoot "setup.ps1")
           $glslccRoot = Join-Path $axmolRoot "tools/external/glslcc"
           $glslccExe = Join-Path $glslccRoot "glslcc.exe"
@@ -44,34 +44,6 @@ jobs:
             throw "Axmol setup did not install glslcc: $glslccExe"
           }
           "GLSLCC_FIND_PROG_ROOT=$glslccRoot" >> $env:GITHUB_ENV
-          $ntcvtPath = Join-Path $axmolRoot "thirdparty/ntcvt/ntcvt.hpp"
-          $ntcvt = Get-Content $ntcvtPath -Raw
-          $oldSignature = 'typename _Alty_traits::const_pointer, _Elem&, const _Elem&>>>'
-          $newSignature = @'
-          typename _Alty_traits::const_pointer
-          #   if _MSC_VER < 1938
-                                       , _Elem&, const _Elem&
-          #   endif
-                                   >>>
-          '@
-          if (-not $ntcvt.Contains($oldSignature)) {
-            throw "Unexpected ntcvt.hpp contents; refusing to apply the MSVC compatibility fix."
-          }
-          Set-Content $ntcvtPath -Value $ntcvt.Replace($oldSignature, $newSignature) -NoNewline
-          $openAlLoaderPath = Join-Path $axmolRoot "thirdparty/openal/common/dynload.cpp"
-          $openAlLoader = Get-Content $openAlLoaderPath -Raw
-          $oldLoadLibrary = "return LoadLibraryW(wname.c_str());"
-          $newLoadLibrary = @'
-              #if WINAPI_FAMILY == WINAPI_FAMILY_APP
-                  return LoadPackagedLibrary(wname.c_str(), 0);
-              #else
-                  return LoadLibraryW(wname.c_str());
-              #endif
-          '@
-          if (-not $openAlLoader.Contains($oldLoadLibrary)) {
-            throw "Unexpected OpenAL loader contents; refusing to apply the WinRT loader fix."
-          }
-          Set-Content $openAlLoaderPath -Value $openAlLoader.Replace($oldLoadLibrary, $newLoadLibrary.Trim()) -NoNewline
           "AX_ROOT=$axmolRoot" >> $env:GITHUB_ENV
 
       - name: Configure UWP x64
