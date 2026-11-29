@@ -51,6 +51,20 @@ jobs:
             throw "Unexpected ntcvt.hpp contents; refusing to apply the MSVC compatibility fix."
           }
           Set-Content $ntcvtPath -Value $ntcvt.Replace($oldSignature, $newSignature) -NoNewline
+          $openAlLoaderPath = Join-Path $axmolRoot "thirdparty/openal/common/dynload.cpp"
+          $openAlLoader = Get-Content $openAlLoaderPath -Raw
+          $oldLoadLibrary = "return LoadLibraryW(wname.c_str());"
+          $newLoadLibrary = @'
+              #if WINAPI_FAMILY == WINAPI_FAMILY_APP
+                  return LoadPackagedLibrary(wname.c_str(), 0);
+              #else
+                  return LoadLibraryW(wname.c_str());
+              #endif
+          '@
+          if (-not $openAlLoader.Contains($oldLoadLibrary)) {
+            throw "Unexpected OpenAL loader contents; refusing to apply the WinRT loader fix."
+          }
+          Set-Content $openAlLoaderPath -Value $openAlLoader.Replace($oldLoadLibrary, $newLoadLibrary.Trim()) -NoNewline
           $coreCmakePath = Join-Path $axmolRoot "core/CMakeLists.txt"
           $coreCmake = Get-Content $coreCmakePath -Raw
           $publicZw = 'target_compile_options(${_AX_CORE_LIB} PUBLIC /ZW)'
