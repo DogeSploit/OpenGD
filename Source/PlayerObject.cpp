@@ -74,8 +74,8 @@ bool PlayerObject::init(int playerFrame, Layer* gameLayer_)
 	// cap the icon limit
 	int frame = GameToolbox::inRange(playerFrame, 1, 13);
 
-	auto sprStr1 = StringUtils::format("player_%02d_001.png", frame);
-	auto sprStr2 = StringUtils::format("player_%02d_2_001.png", frame);
+	auto sprStr1 = ax::StringUtils::format("player_%02d_001.png", frame);
+	auto sprStr2 = ax::StringUtils::format("player_%02d_2_001.png", frame);
 	GameToolbox::log("1: {}, 2: {}", sprStr1, sprStr2);
 
 	gameLayer = gameLayer_;

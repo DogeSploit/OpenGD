@@ -42,11 +42,11 @@ void SimplePlayer::updateGamemode(int iconID, IconType mode) {
 
 	auto tipo = GameToolbox::getNameGamemode(mode);
 
-	auto mainFrame = StringUtils::format("%s_%02d_001.png", tipo, iconID);
-	auto secFrame = StringUtils::format("%s_%02d_2_001.png", tipo, iconID);
-	auto extFrame = StringUtils::format("%s_%02d_extra_001.png", tipo, iconID);
-	auto glowFrame = StringUtils::format("%s_%02d_glow_001.png", tipo, iconID);
-	auto domeFrame = StringUtils::format("%s_%02d_3_001.png", tipo, iconID);
+	auto mainFrame = ax::StringUtils::format("%s_%02d_001.png", tipo, iconID);
+	auto secFrame = ax::StringUtils::format("%s_%02d_2_001.png", tipo, iconID);
+	auto extFrame = ax::StringUtils::format("%s_%02d_extra_001.png", tipo, iconID);
+	auto glowFrame = ax::StringUtils::format("%s_%02d_glow_001.png", tipo, iconID);
+	auto domeFrame = ax::StringUtils::format("%s_%02d_3_001.png", tipo, iconID);
 
 	if (m_pMainSprite) this->removeChild(m_pMainSprite);
 	if (m_pSecondarySprite) this->removeChild(m_pSecondarySprite);

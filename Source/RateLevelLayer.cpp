@@ -90,7 +90,7 @@ bool RateLevelLayer::init(int)
 
 	for (unsigned int i = 1; i < 6; i++)
 	{
-		auto textureName = StringUtils::format("difficulty_%02d_btn_001.png", i);
+		auto textureName = ax::StringUtils::format("difficulty_%02d_btn_001.png", i);
 		auto diffSprite = Sprite::createWithSpriteFrameName(textureName);
 
 		auto diffSpriteExtra = MenuItemSpriteExtra::create(diffSprite, RateLevelLayer::selectRating);

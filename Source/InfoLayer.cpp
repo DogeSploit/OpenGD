@@ -108,12 +108,12 @@ bool InfoLayer::init(GJGameLevel* level)
 	this->_mainLayer->addChild(moreBtnMenu);
 	
 	// Level Info (ID, Version)
-	auto versionLabel = Label::createWithBMFont(GameToolbox::getTextureString("goldFont.fnt"), StringUtils::format("Version: %i", level->_version));
+	auto versionLabel = Label::createWithBMFont(GameToolbox::getTextureString("goldFont.fnt"), 	ax::StringUtils::format("Version: %i", level->_version));
 	versionLabel->setPosition({ (winSize.width / 2) - 50.f, (winSize.height / 2) - 110.0f });
 	versionLabel->setScale(0.6);
 	this->_mainLayer->addChild(versionLabel);
 
-	auto idLabel = Label::createWithBMFont(GameToolbox::getTextureString("goldFont.fnt"), StringUtils::format("ID: %i", level->_levelID));
+	auto idLabel = Label::createWithBMFont(GameToolbox::getTextureString("goldFont.fnt"), 	ax::StringUtils::format("ID: %i", level->_levelID));
 	idLabel->setPosition({ (winSize.width / 2) + 50.f, (winSize.height / 2) - 110.0f });
 	idLabel->setScale(0.6);
 	this->_mainLayer->addChild(idLabel);

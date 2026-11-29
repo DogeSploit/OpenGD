@@ -206,19 +206,11 @@ set(APP_SOURCES
     ${GAME_SOURCE}
     )
 if(WINRT)
-    list(REMOVE_ITEM APP_SOURCES ${WINRT_GAME_HEADER} ${WINRT_GAME_SOURCE})
-    add_library(${APP_NAME}Game OBJECT ${WINRT_GAME_HEADER} ${WINRT_GAME_SOURCE})
     add_executable(${APP_NAME} ${APP_SOURCES})
-    target_link_libraries(${APP_NAME} ${APP_NAME}Game)
-    set_target_properties(${APP_NAME}Game PROPERTIES
-        CXX_STANDARD 17
-        CXX_STANDARD_REQUIRED ON
-    )
     set_target_properties(${APP_NAME} PROPERTIES
         CXX_STANDARD 17
         CXX_STANDARD_REQUIRED ON
     )
-    target_compile_options(${APP_NAME}Game PRIVATE /ZW)
     target_compile_options(${APP_NAME} PRIVATE /ZW)
 elseif(NOT ANDROID)
     add_executable(${APP_NAME} ${APP_SOURCES})
@@ -230,11 +222,7 @@ else()
 endif()
 
 if (NOT _AX_USE_PREBUILT)
-    if(WINRT)
-        target_link_libraries(${APP_NAME}Game PUBLIC ${_AX_CORE_LIB})
-    else()
-        target_link_libraries(${APP_NAME} ${_AX_CORE_LIB})
-    endif()
+    target_link_libraries(${APP_NAME} PUBLIC ${_AX_CORE_LIB})
 endif()
 
 # The optional thirdparties(not dependent by engine)
@@ -251,11 +239,8 @@ if(WINRT)
         "${_AX_ROOT}/extensions"
     )
     target_include_directories(${APP_NAME} PRIVATE ${WINRT_AXMOL_INCLUDE_DIRS})
-    target_include_directories(${APP_NAME}Game PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/Source/compat"
-        ${GAME_INC_DIRS}
-        ${WINRT_AXMOL_INCLUDE_DIRS}
-    )
+    target_include_directories(${APP_NAME} PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/Source/compat")
 endif()
 
 

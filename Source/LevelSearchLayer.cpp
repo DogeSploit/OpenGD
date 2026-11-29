@@ -249,7 +249,7 @@ bool LevelSearchLayer::init()
 
 	for (unsigned int i = 0; i < 8; i++)
 	{
-		auto texture_name = StringUtils::format("difficulty_%02d_btn_001.png", i);
+		auto texture_name = ax::StringUtils::format("difficulty_%02d_btn_001.png", i);
 		if (i == 7)
 			texture_name = "difficulty_auto_btn_001.png";
 

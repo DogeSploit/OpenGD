@@ -244,7 +244,7 @@ void LoadingLayer::assetLoaded(ax::Object*)
 void LoadingLayer::loadIcons()
 {
 	for (int i = 0; i < getPlayerIconsSize(); i++) {
-		std::string plist = StringUtils::format("player_%02d.plist", i);
+		std::string plist = ax::StringUtils::format("player_%02d.plist", i);
 
 		GameToolbox::log("player icon plist {}", plist);
 
@@ -252,7 +252,7 @@ void LoadingLayer::loadIcons()
 		this->assetLoaded(nullptr);
 	}
 	for (int i = 0; i < getShipIconsSize(); i++) {
-		std::string plist = StringUtils::format("ship_%02d.plist", i);
+		std::string plist = ax::StringUtils::format("ship_%02d.plist", i);
 
 		GameToolbox::log("ship icon plist {}", plist);
 
@@ -260,7 +260,7 @@ void LoadingLayer::loadIcons()
 		this->assetLoaded(nullptr);
 	}
 	for (int i = 0; i < getPlayerBallIconsSize(); i++) {
-		std::string plist = StringUtils::format("player_ball_%02d.plist", i);
+		std::string plist = ax::StringUtils::format("player_ball_%02d.plist", i);
 
 		GameToolbox::log("player ball icon plist {}", plist);
 
@@ -268,7 +268,7 @@ void LoadingLayer::loadIcons()
 		this->assetLoaded(nullptr);
 	}
 	for (int i = 0; i < getBirdIconsSize(); i++) {
-		std::string plist = StringUtils::format("bird_%02d.plist", i);
+		std::string plist = ax::StringUtils::format("bird_%02d.plist", i);
 
 		GameToolbox::log("bird icon plist {}", plist);
 

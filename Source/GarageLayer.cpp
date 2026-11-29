@@ -354,14 +354,14 @@ void GarageLayer::setupPage(IconType type, int page)
 
 		if (type == IconType::kIconTypeSpecial)
 		{
-			auto icono = Sprite::createWithSpriteFrameName(StringUtils::format("player_special_%02d_001.png", i));
+			auto icono = Sprite::createWithSpriteFrameName(ax::StringUtils::format("player_special_%02d_001.png", i));
 			icono->setPosition(browserItem->getContentSize() / 2);
 			icono->setScale(27.0f / icono->getContentSize().width);
 			browserItem->addChild(icono);
 		}
 		else if (type == IconType::kIconTypeDeathEffect)
 		{
-			auto icono = Sprite::createWithSpriteFrameName(StringUtils::format("explosionIcon_%02d_001.png", i));
+			auto icono = Sprite::createWithSpriteFrameName(ax::StringUtils::format("explosionIcon_%02d_001.png", i));
 			icono->setPosition(browserItem->getContentSize() / 2);
 			icono->setScale(0.9f);
 			browserItem->addChild(icono);

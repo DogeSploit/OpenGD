@@ -775,7 +775,7 @@ void PlayLayer::update(float dt)
 
 	m_pBar->setPercentage(_player1->getPositionX() / this->m_lastObjXPos * 100.f);
 	float val = m_pBar->getPercentage();
-	m_pPercentage->setString(StringUtils::format("%.02f%%", val > 100 ? 100 : val < 0 ? 0 : val));
+	m_pPercentage->setString(ax::StringUtils::format("%.02f%%", val > 100 ? 100 : val < 0 ? 0 : val));
 
 	if (val >= 100 && !m_bEndAnimation)
 		this->showCompleteText();
