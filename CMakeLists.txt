@@ -111,6 +111,11 @@ file(GLOB_RECURSE GAME_SOURCE
     Source/*.cpp Source/*.c
     )
 
+if(WINRT)
+    set(WINRT_GAME_HEADER ${GAME_HEADER})
+    set(WINRT_GAME_SOURCE ${GAME_SOURCE})
+endif()
+
 set(GAME_INC_DIRS
   "${CMAKE_CURRENT_SOURCE_DIR}/Source"
 )
@@ -200,7 +205,21 @@ set(APP_SOURCES
     ${GAME_HEADER}
     ${GAME_SOURCE}
     )
-if(NOT ANDROID)
+if(WINRT)
+    list(REMOVE_ITEM APP_SOURCES ${WINRT_GAME_HEADER} ${WINRT_GAME_SOURCE})
+    add_library(${APP_NAME}Game OBJECT ${WINRT_GAME_HEADER} ${WINRT_GAME_SOURCE})
+    add_executable(${APP_NAME} ${APP_SOURCES})
+    target_link_libraries(${APP_NAME} PRIVATE ${APP_NAME}Game)
+    set_target_properties(${APP_NAME}Game PROPERTIES
+        CXX_STANDARD 20
+        CXX_STANDARD_REQUIRED ON
+    )
+    set_target_properties(${APP_NAME} PROPERTIES
+        CXX_STANDARD 17
+        CXX_STANDARD_REQUIRED ON
+    )
+    target_compile_options(${APP_NAME} PRIVATE /ZW)
+elseif(NOT ANDROID)
     add_executable(${APP_NAME} ${APP_SOURCES})
 else()
     add_library(${APP_NAME} SHARED ${APP_SOURCES})
@@ -209,13 +228,12 @@ else()
     config_android_shared_libs("dev.axmol.lib" "${CMAKE_CURRENT_SOURCE_DIR}/proj.android/app/src")
 endif()
 
-set_target_properties(${APP_NAME} PROPERTIES
-    CXX_STANDARD 20
-    CXX_STANDARD_REQUIRED ON
-)
-
 if (NOT _AX_USE_PREBUILT)
-    target_link_libraries(${APP_NAME} ${_AX_CORE_LIB})
+    if(WINRT)
+        target_link_libraries(${APP_NAME}Game PUBLIC ${_AX_CORE_LIB})
+    else()
+        target_link_libraries(${APP_NAME} ${_AX_CORE_LIB})
+    endif()
 endif()
 
 # The optional thirdparties(not dependent by engine)
@@ -224,6 +242,9 @@ if (AX_WITH_YAML_CPP)
 endif()
 
 target_include_directories(${APP_NAME} PRIVATE ${GAME_INC_DIRS})
+if(WINRT)
+    target_include_directories(${APP_NAME}Game PRIVATE ${GAME_INC_DIRS})
+endif()
 
 
 # mark app resources, resource will be copy auto after mark
